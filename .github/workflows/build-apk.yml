@@ -23,8 +23,14 @@ jobs:
           node-version: '20'
 
       - name: Install web dependencies and sync assets to Android
+        env:
+          npm_config_legacy_peer_deps: 'true'
         run: |
-          if [ -f package-lock.json ]; then npm ci --legacy-peer-deps; else npm install --legacy-peer-deps; fi
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+          else
+            npm install --legacy-peer-deps
+          fi
           npm run android:sync
 
       - name: Set up Temurin Java 17
