@@ -1,0 +1,6 @@
+{
+  "name": "VaultPlay",
+  "description": "Offline-first mobile music player with smart playlists, local MP3 and WAV library storage, and listening rotation alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
