@@ -24,7 +24,7 @@ jobs:
 
       - name: Install web dependencies and sync assets to Android
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          if [ -f package-lock.json ]; then npm ci --legacy-peer-deps; else npm install --legacy-peer-deps; fi
           npm run android:sync
 
       - name: Set up Temurin Java 17
@@ -46,10 +46,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Set up Gradle 9.3.1
+      - name: Set up Gradle 8.10.2
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.3.1'
+          gradle-version: '8.10.2'
 
       - name: Generate temporary debug keystore if missing
         run: |
