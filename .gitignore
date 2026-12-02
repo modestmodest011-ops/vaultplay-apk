@@ -1,15 +1,8 @@
 node_modules/
-build/
-app/build/
-app/src/main/assets/www/
-.gradle/
-local.properties
-*.apk
-*.aab
 dist/
+build/
 coverage/
 .DS_Store
 *.log
 .env*
 !.env.example
-release-apks/

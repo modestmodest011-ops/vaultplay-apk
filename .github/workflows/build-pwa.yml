@@ -1,0 +1,52 @@
+name: Build VaultPlay PWA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-pwa:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        env:
+          npm_config_legacy_peer_deps: 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
+          else
+            npm install --legacy-peer-deps --no-audit --no-fund
+          fi
+
+      - name: Type check
+        run: npm run lint
+
+      - name: Build PWA bundle
+        run: npm run build
+
+      - name: Verify PWA build output
+        run: |
+          test -s dist/index.html
+          test -s dist/manifest.json
+          test -s dist/sw.js
+          ls -lh dist/
+
+      - name: Upload PWA Dist Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vaultplay-pwa-dist
+          path: dist/

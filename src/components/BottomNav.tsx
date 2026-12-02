@@ -3,6 +3,7 @@ import {Disc3, Library, ListMusic, Play, Plus, Users} from 'lucide-react';
 import {motion} from 'motion/react';
 import type {NavTab} from '../types/music';
 import {IOS_TAB_PILL_SPRING} from '../utils/motion';
+import {PWAInstallButton} from './PWAInstallButton';
 
 const LeftPlayIcon: React.FC<{className?: string; 'aria-hidden'?: boolean}> = ({
   className = '',
@@ -105,6 +106,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             <Plus className="h-4 w-4 shrink-0" aria-hidden={true} />
             <span>Scan Music</span>
           </motion.button>
+
+          <PWAInstallButton variant="full" className="mt-3" />
         </div>
 
         <div className="space-y-3 border-t border-[#10B981]/15 pt-5">

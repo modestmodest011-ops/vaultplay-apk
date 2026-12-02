@@ -24,6 +24,7 @@ import type {
 } from '../types/music';
 import {formatDuration} from '../utils/audioMetadata';
 import {APP_VERSION_CODE, APP_VERSION_NAME} from '../version';
+import {PWAInstallButton} from './PWAInstallButton';
 import {TrackArtwork} from './TrackArtwork';
 
 interface SettingsModalProps {
@@ -217,14 +218,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onResetTheme}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#10B981]/25 bg-[#080D0A]/90 px-4 text-xs font-semibold text-[#9CA8A0] hover:border-[#00FF66]/55 hover:text-[#00FF66] whitespace-nowrap"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Reset Theme</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton />
+            <button
+              type="button"
+              onClick={onResetTheme}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#10B981]/25 bg-[#080D0A]/90 px-4 text-xs font-semibold text-[#9CA8A0] hover:border-[#00FF66]/55 hover:text-[#00FF66] whitespace-nowrap"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Reset Theme</span>
+            </button>
+          </div>
         </header>
 
         {/* 1. Theme & Mirror / Glass Customizer */}

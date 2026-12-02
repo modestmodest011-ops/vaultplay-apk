@@ -56,6 +56,7 @@ import {
 import {EQ_BANDS, EQ_PRESETS} from '../hooks/useAudioPlayer';
 import {TrackArtwork} from '../components/TrackArtwork';
 import {CrossfadeControls} from '../components/CrossfadeModal';
+import {PWAInstallButton} from '../components/PWAInstallButton';
 
 type PlayerSheet = 'none' | 'more' | 'info' | 'eq' | 'volume' | 'crossfade' | 'tools';
 type TrackToolTab = 'ab' | 'speed' | 'repeat' | 'bookmarks' | 'crossfade';
@@ -465,6 +466,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <span>Settings</span>
                   </button>
                 )}
+                <PWAInstallButton className="min-h-[48px] px-5 py-3 text-sm" />
               </div>
             </div>
           </div>
@@ -1104,6 +1106,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <span className="text-xs text-[#9CA8A0]">Theme, Sleep, Backup</span>
                 </button>
               )}
+
+              <PWAInstallButton variant="menu-row" />
 
               <button
                 type="button"
