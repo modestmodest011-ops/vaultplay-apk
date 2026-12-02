@@ -151,7 +151,7 @@ export const TrackRow: React.FC<TrackRowProps> = ({
 
   return (
     <div
-      className={`vp-track-row group relative flex min-h-[64px] items-center justify-between gap-2.5 sm:gap-3 rounded-full border px-3.5 sm:px-4 py-2 transition-[transform,background-color,border-color] duration-200 active:scale-[0.985] ${
+      className={`vp-track-row group relative flex min-h-[64px] w-full min-w-0 max-w-full items-center justify-between gap-2.5 sm:gap-3 overflow-hidden rounded-full border px-3.5 sm:px-4 py-2 transition-[transform,background-color,border-color] duration-200 active:scale-[0.985] ${
         isSelected
           ? 'border-[#00FF66] bg-[#00FF66]/14'
           : isCurrent

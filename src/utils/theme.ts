@@ -29,6 +29,11 @@ function rgbCss(c: {r: number; g: number; b: number}): string {
   return `rgb(${c.r}, ${c.g}, ${c.b})`;
 }
 
+function rgbHex(c: {r: number; g: number; b: number}): string {
+  const toHex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+  return `#${toHex(c.r)}${toHex(c.g)}${toHex(c.b)}`;
+}
+
 const OPACITY_STEPS = [
   5, 8, 10, 12, 14, 15, 16, 18, 20, 22, 24, 25, 28, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80,
   85, 90, 92, 95, 96, 98,
@@ -146,6 +151,15 @@ export function applyVaultPlayTheme(
     `linear-gradient(90deg, rgba(${accentRgbStr}, 0.2) 0%, rgba(${secondaryRgbStr}, 0.12) 100%)`,
   );
 
+  const bgHex = rgbHex(bgRgb);
+  const bgCss = rgbCss(bgRgb);
+  root.style.backgroundColor = bgCss;
+  document.body.style.backgroundColor = bgCss;
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', bgHex);
+  }
+
   const isCustomTheme =
     !isDefaultAccent ||
     hasCustomText ||
@@ -156,8 +170,12 @@ export function applyVaultPlayTheme(
   let styleTag = document.getElementById('vp-dynamic-theme') as HTMLStyleElement | null;
   if (!isCustomTheme) {
     styleTag?.remove();
+    root.style.backgroundColor = '#040604';
     document.body.style.backgroundColor = '#040604';
     document.body.style.color = '#f4f7f5';
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', '#040604');
+    }
     return;
   }
 

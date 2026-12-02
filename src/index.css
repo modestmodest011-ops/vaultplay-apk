@@ -30,12 +30,17 @@
   }
 
   html,
-  body {
+  body,
+  #root {
     height: 100%;
+    min-height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
     background-color: var(--vp-bg);
     color: var(--vp-text-primary);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-tap-highlight-color: transparent;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
@@ -64,7 +69,7 @@
   }
 
   .font-mono-tabular {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: inherit;
     font-variant-numeric: tabular-nums;
   }
 }

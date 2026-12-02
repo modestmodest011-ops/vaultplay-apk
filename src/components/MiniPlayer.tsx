@@ -152,7 +152,7 @@ export const MiniPlayer: React.FC<MiniPlayerProps> = ({
   return (
     <div
       data-no-swipe="true"
-      className="vp-fullscreen-in fixed bottom-[4.85rem] left-0 right-0 z-30 px-3 pb-2 lg:bottom-0 lg:left-64 lg:px-6 lg:pb-4 pointer-events-none"
+      className="vp-fullscreen-in fixed bottom-[calc(4.85rem+env(safe-area-inset-bottom,0px))] left-0 right-0 z-30 px-4 pb-1 lg:bottom-0 lg:left-64 lg:px-6 lg:pb-4 pointer-events-none"
     >
       <div
         onTouchStart={(e) => {
@@ -202,11 +202,11 @@ export const MiniPlayer: React.FC<MiniPlayerProps> = ({
             ? 'none'
             : 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease',
         }}
-        className="pointer-events-auto relative overflow-hidden rounded-full border border-[#10B981]/35 bg-[#080D0A]/92 backdrop-blur-2xl vp-nav-shell touch-pan-y select-none will-change-transform"
+        className="pointer-events-auto relative mx-auto w-full max-w-md lg:max-w-none overflow-hidden rounded-full border border-[#10B981]/35 bg-[#080D0A]/92 backdrop-blur-2xl vp-nav-shell touch-pan-y select-none will-change-transform"
       >
         {/* Inset capsule progress track */}
         <div
-          className="mx-5 h-[2px] overflow-hidden rounded-full"
+          className="mx-6 mt-0.5 h-[2px] overflow-hidden rounded-full"
           style={{backgroundColor: 'rgba(var(--vp-secondary-rgb), 0.18)'}}
         >
           <div
@@ -219,8 +219,8 @@ export const MiniPlayer: React.FC<MiniPlayerProps> = ({
           />
         </div>
 
-        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 lg:px-3.5 lg:py-1.5">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 lg:px-4 lg:py-2">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => {
@@ -256,13 +256,13 @@ export const MiniPlayer: React.FC<MiniPlayerProps> = ({
                   onExpand();
                 }
               }}
-              className="min-w-0 flex-1 text-left focus-visible:outline-2 focus-visible:outline-[#00FF66] rounded-full py-0.5"
+              className="min-w-0 flex-1 pr-1 text-left focus-visible:outline-2 focus-visible:outline-[#00FF66] rounded-full py-0.5"
               aria-label={`Open queue for ${track.title}`}
             >
-              <p className="truncate text-[13px] font-semibold leading-tight text-[#F4F7F5]">
+              <p className="truncate text-[13px] font-semibold leading-snug text-[#F4F7F5]">
                 {track.title}
               </p>
-              <p className="truncate text-[11px] leading-tight text-[#9CA8A0] mt-0.5">
+              <p className="mt-0.5 truncate text-[11px] leading-snug text-[#9CA8A0]">
                 <span>{track.artist}</span>
                 <span aria-hidden="true"> · </span>
                 <span className="font-mono-tabular">
@@ -272,7 +272,7 @@ export const MiniPlayer: React.FC<MiniPlayerProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => {

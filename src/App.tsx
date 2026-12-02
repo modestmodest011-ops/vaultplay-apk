@@ -1746,15 +1746,15 @@ export default function App() {
         <main
           onTouchStart={handleMainTouchStart}
           onTouchEnd={handleMainTouchEnd}
-          className={`vp-scroll-smooth h-full flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 lg:px-10 py-5 sm:py-6 pt-safe ${
+          className={`vp-scroll-smooth h-full flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 lg:px-10 pt-[calc(env(safe-area-inset-top,0px)+1.25rem)] sm:pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] ${
             markedTrackIds.length > 0
-              ? 'pb-52 lg:pb-36'
+              ? 'pb-[calc(11.5rem+env(safe-area-inset-bottom,0px))] lg:pb-36'
               : activeTab !== 'home' && player.currentTrack && !isMiniPlayerDismissed
-                ? 'pb-44 lg:pb-28'
-                : 'pb-28 lg:pb-10'
+                ? 'pb-[calc(11rem+env(safe-area-inset-bottom,0px))] lg:pb-28'
+                : 'pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] lg:pb-10'
           }`}
         >
-          <div className="w-full">
+          <div className="w-full min-w-0 max-w-full">
             {!isLoaded ? (
               <div className="flex min-h-[50vh] items-center justify-center">
                 <p className="text-sm text-[#9CA8A0]">Opening offline audio vault...</p>
@@ -1767,6 +1767,7 @@ export default function App() {
                   animate={{opacity: 1, y: 0}}
                   exit={{opacity: 0, y: -6}}
                   transition={IOS_VIEW_TRANSITION}
+                  className="w-full min-w-0 max-w-full"
                 >
                   {activeTab === 'home' && (
                     <HomeView
@@ -1931,7 +1932,7 @@ export default function App() {
         <div
           role="region"
           aria-label="Marked songs batch actions"
-          className="fixed bottom-[5.25rem] left-3 right-3 z-40 lg:bottom-4 lg:left-72 lg:right-8"
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] left-4 right-4 z-40 lg:bottom-4 lg:left-72 lg:right-8"
         >
           <div className="mx-auto max-w-4xl rounded-full border border-[#00FF66]/45 bg-[#080D0A]/95 px-3 py-2 shadow-2xl backdrop-blur-2xl flex items-center justify-between gap-2 overflow-x-auto">
             <div className="flex items-center gap-2 shrink-0 pl-1">
@@ -2399,7 +2400,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="vp-sheet-in pointer-events-none fixed top-4 left-1/2 z-[70] max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate rounded-full border border-[#00FF66]/45 bg-[#080D0A]/95 px-4 py-2.5 text-xs font-semibold text-[#00FF66] shadow-2xl backdrop-blur-xl"
+          className="vp-sheet-in pointer-events-none fixed top-[calc(env(safe-area-inset-top,0px)+1rem)] left-1/2 z-[70] max-w-[calc(100vw-2rem)] -translate-x-1/2 truncate rounded-full border border-[#00FF66]/45 bg-[#080D0A]/95 px-4 py-2.5 text-xs font-semibold text-[#00FF66] shadow-2xl backdrop-blur-xl"
         >
           {toastMessage}
         </div>

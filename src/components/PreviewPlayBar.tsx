@@ -153,7 +153,7 @@ export const PreviewPlayBar: React.FC<PreviewPlayBarProps> = ({track, onClose}) 
     <div
       role="region"
       aria-label="Isolated track preview player"
-      className="fixed top-3 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 lg:left-[calc(50%+8rem)] rounded-full border border-[#00FF66]/45 bg-[#080D0A]/96 px-4 py-2.5 shadow-2xl shadow-black/80 backdrop-blur-2xl"
+      className="fixed top-[calc(env(safe-area-inset-top,0px)+0.75rem)] left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 lg:left-[calc(50%+8rem)] rounded-full border border-[#00FF66]/45 bg-[#080D0A]/96 px-4 py-2.5 shadow-2xl shadow-black/80 backdrop-blur-2xl"
     >
       <div className="flex items-center justify-between gap-2.5">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">

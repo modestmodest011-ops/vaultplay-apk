@@ -499,7 +499,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
       };
 
       return (
-        <div className="space-y-4">
+        <div className="w-full min-w-0 max-w-full space-y-4 overflow-x-hidden">
           {/* Top Back Header with Section Title */}
           <header className="flex items-center gap-3 pt-1">
             <button
@@ -838,7 +838,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
         );
 
         return (
-          <div className="space-y-5">
+          <div className="w-full min-w-0 max-w-full space-y-5 overflow-x-hidden">
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
@@ -864,7 +864,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
               )}
             </div>
 
-            <header className="flex flex-col sm:flex-row sm:items-end gap-5 rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-5 sm:p-6 backdrop-blur-xl">
+            <header className="flex flex-col sm:flex-row sm:items-end gap-5 overflow-hidden rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-5 sm:p-6 backdrop-blur-xl">
               <div className="flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 flex-col items-center justify-center rounded-2xl border border-[#00FF66]/35 bg-[#040604]">
                 <Calendar className="h-9 w-9 text-[#00FF66]" aria-hidden="true" />
                 <span className="mt-1 font-mono-tabular text-[11px] font-bold text-[#10B981]">
@@ -873,10 +873,10 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
               </div>
 
               <div className="min-w-0 flex-1 space-y-2">
-                <p className="text-xs font-semibold text-[#00FF66]">
+                <p className="truncate text-xs font-semibold text-[#00FF66]">
                   {selectedSnapshot.isAutoSaved ? 'Auto-Saved Monthly Snapshot' : 'Saved Top 20 Snapshot'}
                 </p>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F7F5]">
+                <h1 className="break-words text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F7F5]">
                   {selectedSnapshot.title}
                 </h1>
                 <p className="text-xs text-[#9CA8A0]">{selectedSnapshot.dateRangeLabel}</p>
@@ -1057,7 +1057,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
         : historySnapshots;
 
       return (
-        <div className="space-y-5">
+        <div className="w-full min-w-0 max-w-full space-y-5 overflow-x-hidden">
           {/* Compact Top Back Header */}
           <header className="flex items-center gap-3 pt-1">
             <button
@@ -1221,16 +1221,16 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid w-full min-w-0 grid-cols-2 sm:grid-cols-3 gap-3">
                 {visibleSnapshots.map((snapshot) => (
                   <div
                     key={snapshot.id}
-                    className="group relative flex flex-col justify-between rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-3.5 transition-colors hover:border-[#00FF66]/60 backdrop-blur-xl"
+                    className="group relative flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-3.5 transition-colors hover:border-[#00FF66]/60 backdrop-blur-xl"
                   >
                     <button
                       type="button"
                       onClick={() => setSelectedSnapshotId(snapshot.id)}
-                      className="flex flex-col text-left focus-visible:outline-2 focus-visible:outline-[#00FF66] rounded-2xl"
+                      className="flex w-full min-w-0 flex-col text-left focus-visible:outline-2 focus-visible:outline-[#00FF66] rounded-2xl"
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <span className="inline-flex items-center gap-1 rounded-full border border-[#00FF66]/35 bg-[#040604] px-2.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[#00FF66]">
@@ -1356,7 +1356,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
         : [];
 
       return (
-        <div className="space-y-6">
+        <div className="w-full min-w-0 max-w-full space-y-6 overflow-x-hidden">
           <div className="flex items-center justify-between gap-4">
             <button
               type="button"
@@ -1385,14 +1385,14 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
             )}
           </div>
 
-          <header className="flex flex-col sm:flex-row sm:items-end gap-5 rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-5 sm:p-6 backdrop-blur-xl">
+          <header className="flex flex-col sm:flex-row sm:items-end gap-5 overflow-hidden rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-5 sm:p-6 backdrop-blur-xl">
             <div className="flex h-28 w-28 sm:h-36 sm:w-36 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-[#10B981]/30 bg-[#040604]">
               <HeaderIcon className="h-12 w-12 text-[#00FF66]" aria-hidden={true} />
             </div>
 
             <div className="min-w-0 flex-1 space-y-2">
-              <p className="text-xs font-semibold text-[#00FF66]">{subtitle}</p>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F7F5]">
+              <p className="truncate text-xs font-semibold text-[#00FF66]">{subtitle}</p>
+              <h1 className="break-words text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F7F5]">
                 {title}
               </h1>
               {builtin && (
@@ -1677,7 +1677,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
         key={item.id}
         type="button"
         onClick={() => onSelectPlaylist({type: 'builtin', id: item.id})}
-        className={`group flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border bg-[#080D0A]/85 p-2 sm:p-3 text-left transition-colors backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66] ${
+        className={`group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border bg-[#080D0A]/85 p-2 sm:p-3 text-left transition-colors backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66] ${
           item.highlight
             ? 'border-[#00FF66]/40 hover:border-[#00FF66]'
             : 'border-[#10B981]/25 hover:border-[#00FF66]/60'
@@ -1700,7 +1700,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
           />
         </div>
 
-        <div className="mt-2 sm:mt-2.5 min-w-0 space-y-0.5">
+        <div className="mt-2 sm:mt-2.5 w-full min-w-0 space-y-0.5">
           <h2 className="line-clamp-2 min-h-[2.4em] sm:min-h-0 sm:truncate text-[11px] sm:text-sm font-bold leading-tight text-[#F4F7F5]">
             {item.title}
           </h2>
@@ -1725,10 +1725,10 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
     : [];
 
   return (
-    <div className="space-y-5">
-      <header className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F7F5]">
+    <div className="w-full min-w-0 max-w-full space-y-5 overflow-x-hidden">
+      <header className="flex min-w-0 items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F7F5]">
             Playlists
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-[#9CA8A0]">
@@ -1829,14 +1829,14 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
           1. All Songs  2. Favorite Songs  3. Recently Added
           4. Recently Played  5. Most Played  6. Not Played
           7. Add Playlist  8. My History  (+ custom playlists after) */}
-      <section aria-label="Playlist grid" className="grid grid-cols-3 gap-2.5 sm:gap-4">
+      <section aria-label="Playlist grid" className="grid w-full min-w-0 grid-cols-3 gap-2.5 sm:gap-4">
         {firstSix.map(renderCollectionCard)}
 
         {/* 7th: Single Add Playlist Card */}
         <button
           type="button"
           onClick={onOpenCreateModal}
-          className="group flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-dashed border-[#00FF66]/45 bg-[#080D0A]/90 p-2 sm:p-3 text-left transition-colors hover:border-[#00FF66] hover:bg-[#00FF66]/10 backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66]"
+          className="group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-dashed border-[#00FF66]/45 bg-[#080D0A]/90 p-2 sm:p-3 text-left transition-colors hover:border-[#00FF66] hover:bg-[#00FF66]/10 backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66]"
         >
           <div className="relative aspect-square w-full overflow-hidden rounded-xl sm:rounded-2xl border border-[#00FF66]/25 bg-[#040604] flex items-center justify-center">
             <Plus
@@ -1845,7 +1845,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
             />
           </div>
 
-          <div className="mt-2 sm:mt-2.5 min-w-0 space-y-0.5">
+          <div className="mt-2 sm:mt-2.5 w-full min-w-0 space-y-0.5">
             <h2 className="line-clamp-2 min-h-[2.4em] sm:min-h-0 sm:truncate text-[11px] sm:text-sm font-bold leading-tight text-[#00FF66]">
               Add Playlist
             </h2>
@@ -1870,7 +1870,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
               key={pl.id}
               type="button"
               onClick={() => onSelectPlaylist({type: 'custom', id: pl.id})}
-              className="group flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-2 sm:p-3 text-left transition-colors hover:border-[#00FF66]/60 backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66]"
+              className="group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-2 sm:p-3 text-left transition-colors hover:border-[#00FF66]/60 backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66]"
             >
               <div className="aspect-square w-full overflow-hidden rounded-xl sm:rounded-2xl border border-[#10B981]/20 bg-[#040604] flex items-center justify-center">
                 {firstCover ? (
@@ -1888,7 +1888,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
                 )}
               </div>
 
-              <div className="mt-2 sm:mt-2.5 min-w-0 space-y-0.5">
+              <div className="mt-2 sm:mt-2.5 w-full min-w-0 space-y-0.5">
                 <h2 className="line-clamp-2 min-h-[2.4em] sm:min-h-0 sm:truncate text-[11px] sm:text-sm font-bold leading-tight text-[#F4F7F5]">
                   {pl.name}
                 </h2>

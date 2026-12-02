@@ -400,7 +400,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
   return (
     <div
-      className="space-y-5 sm:space-y-6"
+      className="w-full min-w-0 max-w-full space-y-5 sm:space-y-6 overflow-x-hidden"
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDrop}
     >
@@ -547,7 +547,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               </section>
             ) : (
               <section aria-label="Library categories" className="space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
+                <div className="grid w-full min-w-0 grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
                   {folderCards.map((folder) => {
                     const Icon = folder.icon;
                     return (
@@ -556,7 +556,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                         type="button"
                         whileTap={{scale: 0.96}}
                         onClick={() => handleOpenSection(folder.id)}
-                        className="group flex flex-col overflow-hidden rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-3 sm:p-4 text-left transition-colors hover:border-[#00FF66]/65 backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66]"
+                        className="group flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-3 sm:p-4 text-left transition-colors hover:border-[#00FF66]/65 backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#00FF66]"
                       >
                         <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[#10B981]/20 bg-[#040604] flex items-center justify-center">
                           <div
@@ -572,7 +572,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                           />
                         </div>
 
-                        <div className="mt-2.5 sm:mt-3 min-w-0 space-y-0.5">
+                        <div className="mt-2.5 sm:mt-3 w-full min-w-0 space-y-0.5">
                           <h2 className="truncate text-sm sm:text-base font-bold text-[#F4F7F5] group-hover:text-[#00FF66]">
                             {folder.title}
                           </h2>
@@ -587,18 +587,18 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
                 {/* Permission prompt / auto-scan card when library is empty or folder permission is needed */}
                 {(tracks.length === 0 || linkedFolders.some((f) => f.permission !== 'granted')) && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/80 px-4 py-3.5 backdrop-blur-xl">
+                  <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-3 overflow-hidden rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/80 px-4 py-3.5 backdrop-blur-xl">
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00FF66]/35 bg-[#040604] text-[#00FF66]">
                         <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#F4F7F5]">
+                      <div className="min-w-0 flex-1">
+                        <p className="break-words text-sm font-semibold text-[#F4F7F5]">
                           {linkedFolders.length === 0
                             ? 'Grant Internal Storage Music Access'
                             : 'Refresh Folder Audio Permission'}
                         </p>
-                        <p className="text-xs text-[#9CA8A0]">
+                        <p className="break-words text-xs text-[#9CA8A0]">
                           {linkedFolders.length === 0
                             ? 'Select Music or Internal Storage once to recursively scan all audio folders automatically on launch & resume.'
                             : 'Tap Scan Music to re-authorize linked storage folders for automatic scanning.'}
@@ -830,8 +830,8 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           ) : (
             /* Folders / Artists / Albums Listing */
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <motion.button
                     type="button"
                     whileTap={{scale: 0.94}}
@@ -841,15 +841,15 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   >
                     <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                   </motion.button>
-                  <div>
-                    <h2 className="text-lg sm:text-xl font-bold text-[#F4F7F5]">
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-lg sm:text-xl font-bold text-[#F4F7F5]">
                       {activeSection === 'storage'
                         ? 'Storage Folders'
                         : activeSection === 'artist'
                           ? 'Artist'
                           : 'Album'}
                     </h2>
-                    <p className="text-xs font-mono-tabular text-[#9CA8A0]">
+                    <p className="truncate text-xs font-mono-tabular text-[#9CA8A0]">
                       {activeGroupList.length}{' '}
                       {activeSection === 'storage'
                         ? activeGroupList.length === 1
@@ -937,7 +937,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                       type="button"
                       whileTap={{scale: 0.985}}
                       onClick={() => setSelectedGroupKey(group.key)}
-                      className="vp-track-row group flex w-full min-h-[68px] items-center justify-between gap-3 rounded-full border border-[#10B981]/20 bg-[#080D0A]/80 px-4 py-2.5 text-left transition-[transform,background-color,border-color] duration-200 hover:border-[#00FF66]/55 hover:bg-[#080D0A]/95 backdrop-blur-xl"
+                      className="vp-track-row group flex w-full min-w-0 max-w-full min-h-[68px] items-center justify-between gap-3 overflow-hidden rounded-full border border-[#10B981]/20 bg-[#080D0A]/80 px-4 py-2.5 text-left transition-[transform,background-color,border-color] duration-200 hover:border-[#00FF66]/55 hover:bg-[#080D0A]/95 backdrop-blur-xl"
                     >
                       <div className="flex min-w-0 flex-1 items-center gap-3">
                         {activeSection === 'storage' ? (

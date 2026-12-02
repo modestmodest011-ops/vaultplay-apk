@@ -431,11 +431,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 max-w-full space-y-4 overflow-x-hidden">
       {/* Empty Library Onboarding Card */}
       {tracks.length === 0 || !track ? (
-        <section className="w-full space-y-5">
-          <div className="rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-6 sm:p-10 backdrop-blur-xl">
+        <section className="w-full min-w-0 space-y-5">
+          <div className="w-full min-w-0 overflow-hidden rounded-3xl border border-[#10B981]/25 bg-[#080D0A]/85 p-6 sm:p-10 backdrop-blur-xl">
             <div className="space-y-4">
               <h1 className="text-xl sm:text-2xl font-bold text-[#F4F7F5] text-balance">
                 Load local audio files or recordings to start your offline vault
@@ -535,12 +535,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onPrev();
             }
           }}
-          className="w-full"
+          className="w-full min-w-0 max-w-full overflow-x-hidden"
         >
-          <div className="flex min-h-[calc(100dvh-8.75rem)] w-full flex-col lg:min-h-0">
-            <div className="mt-auto grid w-full gap-5 pb-2 sm:gap-6 sm:pb-3 lg:mt-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10 lg:pb-0">
+          <div className="flex min-h-[calc(100dvh-9.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] w-full min-w-0 flex-col lg:min-h-0">
+            <div className="mt-auto grid w-full min-w-0 gap-5 pb-2 sm:gap-6 sm:pb-3 lg:mt-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10 lg:pb-0">
               {/* 1. Large Rounded Cover Art Card (Tap cover art to open interactive & editable Lyrics) */}
-              <div className="w-full lg:mx-auto lg:max-w-[460px]">
+              <div className="w-full min-w-0 max-w-full lg:mx-auto lg:max-w-[460px]">
               {!showLyrics ? (
                 <button
                   type="button"
@@ -563,21 +563,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   />
                 </button>
               ) : (
-                /* Interactive & Editable Lyrics View right inside the Cover Art Container */
-                <div className="flex aspect-square w-full flex-col overflow-hidden rounded-3xl border border-[#00FF66]/40 bg-[#040604]/95 shadow-2xl shadow-black/80">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#10B981]/15 px-4 py-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-[#00FF66]">
-                        {isEditingLyrics
-                          ? 'Edit Offline Lyrics'
-                          : parsedLyrics.hasTimestamps
-                            ? 'Synced Lyrics · Tap Line to Seek'
-                            : 'Lyrics · Tap Line to Follow'}
-                      </p>
-                      <p className="truncate text-[11px] text-[#9CA8A0]">{track.title}</p>
-                    </div>
-
-                    <div className="flex items-center gap-1 shrink-0">
+                /* Interactive & Editable Lyrics View bounded cleanly within screen width */
+                <div className="flex w-full min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-[#00FF66]/35 bg-[#040604]/95 shadow-2xl shadow-black/80 min-h-[260px] max-h-[54dvh] sm:min-h-[320px] sm:max-h-[440px]">
+                  <div className="flex w-full min-w-0 items-center justify-between gap-2 border-b border-[#10B981]/15 px-3 py-2.5 sm:px-4 sm:py-3">
+                    <div className="flex shrink-0 items-center">
                       {!isEditingLyrics ? (
                         <button
                           type="button"
@@ -588,7 +577,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           aria-label="Edit lyrics"
                           className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-[#10B981]/25 bg-[#080D0A] px-3 text-xs font-medium text-[#F4F7F5] hover:border-[#00FF66]/55 hover:text-[#00FF66]"
                         >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>Edit</span>
                         </button>
                       ) : (
@@ -603,73 +592,85 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           Cancel
                         </button>
                       )}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowLyrics(false);
-                          setIsEditingLyrics(false);
-                        }}
-                        aria-label="Return to cover art"
-                        className="flex h-9 w-9 items-center justify-center rounded-full text-[#9CA8A0] hover:bg-[#10B981]/15 hover:text-[#F4F7F5]"
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
                     </div>
+
+                    <div className="min-w-0 flex-1 px-1 text-center">
+                      <p className="truncate text-xs font-semibold text-[#00FF66]">
+                        {isEditingLyrics
+                          ? 'Edit Offline Lyrics'
+                          : parsedLyrics.hasTimestamps
+                            ? 'Synced Lyrics'
+                            : 'Lyrics'}
+                      </p>
+                      <p className="truncate text-[11px] text-[#9CA8A0]">{track.title}</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowLyrics(false);
+                        setIsEditingLyrics(false);
+                      }}
+                      aria-label="Return to cover art"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#9CA8A0] hover:bg-[#10B981]/15 hover:text-[#F4F7F5]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
                   </div>
 
                   {isEditingLyrics ? (
-                    <div className="flex flex-1 flex-col gap-2.5 p-3.5 min-h-0">
+                    <div className="flex flex-1 min-h-0 min-w-0 w-full flex-col gap-2.5 p-3.5">
                       <textarea
                         ref={lyricsTextareaRef}
                         value={lyricsDraft}
                         onChange={(e) => setLyricsDraft(e.target.value)}
                         placeholder={`Paste or type lyrics...\nOptional timestamps:\n[00:15] First verse line\n[00:42] Chorus begins`}
-                        className="flex-1 min-h-0 w-full resize-none rounded-2xl border border-[#10B981]/25 bg-[#080D0A] p-3 text-xs sm:text-sm leading-relaxed text-[#F4F7F5] placeholder-[#5F6E65] focus:border-[#00FF66] focus:outline-none"
+                        className="flex-1 min-h-0 w-full min-w-0 resize-none rounded-2xl border border-[#10B981]/25 bg-[#080D0A] p-3 text-xs sm:text-sm leading-relaxed text-[#F4F7F5] placeholder-[#5F6E65] focus:border-[#00FF66] focus:outline-none"
                       />
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex w-full min-w-0 items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={handleStampCurrentTime}
-                          className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-[#10B981]/30 bg-[#080D0A] px-3.5 text-xs font-mono-tabular font-medium text-[#10B981] hover:border-[#00FF66] hover:text-[#00FF66]"
+                          className="inline-flex min-h-[38px] min-w-0 items-center gap-1 rounded-full border border-[#10B981]/30 bg-[#080D0A] px-3.5 text-xs font-mono-tabular font-medium text-[#10B981] hover:border-[#00FF66] hover:text-[#00FF66]"
                         >
-                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Stamp {formatTimestampTag(clampedCurrent)}</span>
+                          <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">Stamp {formatTimestampTag(clampedCurrent)}</span>
                         </button>
                         <button
                           type="button"
                           onClick={handleSaveLyricsAndView}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#00FF66] px-4 text-xs font-semibold text-[#040604] hover:opacity-90"
+                          className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-[#00FF66] px-4 text-xs font-semibold text-[#040604] hover:opacity-90"
                         >
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>Save</span>
                         </button>
                       </div>
                     </div>
                   ) : parsedLyrics.lines.length === 0 ? (
-                    <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-                      <FileText className="h-8 w-8 text-[#10B981]/60" aria-hidden="true" />
-                      <div className="space-y-1">
-                        <p className="text-sm font-semibold text-[#F4F7F5]">
+                    <div className="flex flex-1 min-w-0 w-full flex-col items-center justify-center gap-3 px-4 py-6 text-center">
+                      <FileText className="h-8 w-8 shrink-0 text-[#10B981]/60" aria-hidden="true" />
+                      <div className="w-full min-w-0 max-w-xs space-y-1">
+                        <p className="break-words text-sm font-semibold text-[#F4F7F5]">
                           No lyrics saved for this track
                         </p>
-                        <p className="text-xs leading-relaxed text-[#9CA8A0]">
-                          Type or paste plain lyrics or [mm:ss] timed lines to follow & jump as
+                        <p className="break-words text-xs leading-relaxed text-[#9CA8A0]">
+                          Type or paste plain lyrics or [mm:ss] timed lines to follow &amp; jump as
                           you listen.
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => setIsEditingLyrics(true)}
-                        className="mt-1 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#00FF66] px-5 text-xs font-semibold text-[#040604] hover:opacity-90"
+                        className="mt-1 inline-flex min-h-[42px] max-w-full items-center justify-center gap-2 rounded-full bg-[#00FF66] px-5 text-xs font-semibold text-[#040604] hover:opacity-90"
                       >
-                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Add / Paste Lyrics</span>
+                        <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">Add / Paste Lyrics</span>
                       </button>
                     </div>
                   ) : (
                     <div
                       ref={lyricsScrollRef}
-                      className="flex-1 overflow-y-auto px-4 py-4 space-y-2"
+                      className="flex-1 min-w-0 w-full overflow-y-auto overflow-x-hidden px-3 py-3 sm:px-4 sm:py-4 space-y-2"
                     >
                       {parsedLyrics.lines.map((line, idx) => {
                         const isActive = idx === activeLyricIndex;
@@ -682,7 +683,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                             ref={isActive ? activeLineRef : undefined}
                             type="button"
                             onClick={() => onSeek(seekTarget)}
-                            className={`flex w-full items-baseline gap-2.5 rounded-xl px-2.5 py-1.5 text-left transition-colors ${
+                            className={`flex w-full min-w-0 items-baseline gap-2.5 rounded-xl px-2.5 py-1.5 text-left transition-colors ${
                               isActive
                                 ? 'bg-[#00FF66]/10 text-[#00FF66]'
                                 : isPast
@@ -700,7 +701,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                               </span>
                             )}
                             <span
-                              className={`leading-snug ${
+                              className={`min-w-0 flex-1 break-words leading-snug ${
                                 isActive
                                   ? 'text-base font-bold text-[#00FF66]'
                                   : 'text-sm font-medium'
@@ -1278,14 +1279,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   setToolTab('ab');
                   setActiveSheet('tools');
                 }}
-                className="flex w-full min-h-[46px] items-center justify-between gap-3 rounded-full px-4 text-sm font-medium text-[#F4F7F5] hover:bg-[#10B981]/15 hover:text-[#00FF66]"
+                className="flex w-full min-w-0 min-h-[46px] items-center justify-between gap-3 rounded-full px-4 text-sm font-medium text-[#F4F7F5] hover:bg-[#10B981]/15 hover:text-[#00FF66]"
               >
-                <span className="flex items-center gap-3">
-                  <Wrench className="h-4 w-4 text-[#10B981]" />
-                  <span>Track Tools (A-B Loop, Speed, Repeat, Marks)</span>
+                <span className="flex min-w-0 flex-1 items-center gap-3">
+                  <Wrench className="h-4 w-4 shrink-0 text-[#10B981]" />
+                  <span className="truncate">Track Tools (A-B Loop, Speed, Repeat, Marks)</span>
                 </span>
                 {hasToolsActive && (
-                  <span className="text-xs font-semibold text-[#00FF66]">Active</span>
+                  <span className="shrink-0 text-xs font-semibold text-[#00FF66]">Active</span>
                 )}
               </button>
 
